@@ -7,7 +7,7 @@ A comprehensive **Operational Technology (OT) Security** platform that combines 
 ![React](https://img.shields.io/badge/react-18+-blue.svg)
 ![Docker](https://img.shields.io/badge/docker-compose-blue.svg)
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -31,35 +31,45 @@ A comprehensive **Operational Technology (OT) Security** platform that combines 
 └─────────────────────────────────────────────────────────────────┘
                                  │
 ┌────────────────────────────────▼────────────────────────────────┐
-│                     OT Simulation Layer                         │
-│  ┌───────┐  ┌───────┐  ┌───────┐  ┌────────┐  ┌──────────────┐  │
-│  │ PLC1  │  │ PLC2  │  │ PLC3  │  │  MQTT  │  │  Simulator   │  │
-│  │Modbus │  │Modbus │  │Modbus │  │ Broker │  │  (BATADAL)   │  │
-│  └───────┘  └───────┘  └───────┘  └────────┘  └──────────────┘  │
+│                       ICS Flat Network                          │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │  OT Devices                                                 ││
+│  │  ┌───────┐  ┌───────┐  ┌───────┐  ┌────────┐  ┌──────────┐  ││
+│  │  │ PLC1  │  │ PLC2  │  │ PLC3  │  │  MQTT  │  │   HMI    │  ││
+│  │  │Modbus │  │Modbus │  │Modbus │  │ Broker │  │ (nginx)  │  ││
+│  │  └───────┘  └───────┘  └───────┘  └────────┘  └──────────┘  ││
+│  └─────────────────────────────────────────────────────────────┘│
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │  IT Devices                                                 ││
+│  │  ┌────────────┐  ┌────────────┐  ┌──────────────┐           ││
+│  │  │ Webserver  │  │  Database  │  │  Simulator   │           ││
+│  │  │  (nginx)   │  │  (MySQL)   │  │  (BATADAL)   │           ││
+│  │  └────────────┘  └────────────┘  └──────────────┘           ││
+│  └─────────────────────────────────────────────────────────────┘│
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## ✨ Features
+## Features
 
-### 🔍 Network Scanning
+###  Network Scanning
 - **IT/OT Protocol Detection**: Modbus, S7Comm, BACnet, EtherNet/IP, OPC UA, PROFINET, MQTT, DNP3
 - **Deep Packet Inspection**: Protocol signature analysis and banner grabbing
 - **Device Fingerprinting**: MAC vendor lookup and service identification
 - **Risk Assessment**: Automated risk scoring based on exposed services
 
-### 🤖 ML-Powered Anomaly Detection
+###  ML-Powered Anomaly Detection
 - **LogBERT**: BERT-based log anomaly detection trained on ICS/OT logs
 - **Autoencoder**: BATADAL-trained sensor anomaly detection
 - **Fusion Layer**: Combines multiple ML models for enhanced accuracy
 - **Real-time Inference**: Processes logs via MQTT for instant threat detection
 
-### 📊 Dashboard
+###  Dashboard
 - **Device Discovery Table**: Interactive list of discovered OT devices
 - **Network Topology**: Visual graph representation of network layout
 - **Anomaly Detection Panel**: Real-time alerts and threat visualization
 - **Summary Statistics**: Protocol distribution and risk overview
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - **Docker** & **Docker Compose** (v2.0+)
@@ -170,7 +180,7 @@ AE_MODEL_PATH=AE-BATADAL-l5-cf2.5.h5
 2. Generate a service account key
 3. Save it as `backend/serviceAccountKey.json`
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Scanning
 | Method | Endpoint | Description |
@@ -191,7 +201,7 @@ AE_MODEL_PATH=AE-BATADAL-l5-cf2.5.h5
 | `GET` | `/alerts` | Get anomaly alerts |
 | `POST` | `/analyze` | Analyze log entry |
 
-## 🛡️ Supported Protocols
+## Supported Protocols
 
 ### OT/ICS Protocols
 - **Modbus TCP** (Ports 502, 802)
@@ -217,7 +227,7 @@ AE_MODEL_PATH=AE-BATADAL-l5-cf2.5.h5
 - **PostgreSQL** (Port 5432)
 - **VNC** (Ports 5900, 5901)
 
-## 🧠 Machine Learning Models
+##  Machine Learning Models
 
 ### LogBERT
 - **Architecture**: BERT-based transformer for log sequence analysis
@@ -290,19 +300,9 @@ The autoencoder is trained on the **BATADAL** (BATtle of the Attack Detection AL
 - Normal operation and attack scenarios
 - Realistic SCADA data patterns
 
-## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - [BATADAL Dataset](https://www.batadal.net/) - Water distribution attack dataset
 - [Hugging Face Transformers](https://huggingface.co/transformers/) - BERT implementation
@@ -311,4 +311,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**Built with ❤️ for OT Security**
+
