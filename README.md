@@ -118,7 +118,7 @@ Frontend will be available at: **http://localhost:5173**
 | **API Docs** | http://localhost:8000/docs |
 | **HMI** | http://localhost:8085 |
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ├── backend/
@@ -153,7 +153,7 @@ Frontend will be available at: **http://localhost:5173**
 └── README.md
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 ### Environment Variables
 
@@ -240,7 +240,7 @@ AE_MODEL_PATH=AE-BATADAL-l5-cf2.5.h5
 - **Method**: Weighted ensemble of LogBERT + Autoencoder scores
 - **Weights**: Configurable (default: 0.6 LogBERT, 0.4 Autoencoder)
 
-## 🐳 Docker Commands
+##  Docker Commands
 
 ```bash
 # Start all services
@@ -265,7 +265,7 @@ docker-compose down -v
 docker-compose up --build fastapi-backend
 ```
 
-## 🧪 Development
+##  Development
 
 ### Running Tests
 ```bash
@@ -290,7 +290,7 @@ cd frontend
 npm run dev
 ```
 
-## 📊 BATADAL Dataset
+##  BATADAL Dataset
 
 The autoencoder is trained on the **BATADAL** (BATtle of the Attack Detection ALgorithms) dataset, which simulates a water distribution network with:
 - 43 sensor features (tank levels, pump flows, pressures)
