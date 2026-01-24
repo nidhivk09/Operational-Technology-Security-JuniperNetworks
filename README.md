@@ -2,10 +2,7 @@
 
 A comprehensive **Operational Technology (OT) Security** platform that combines advanced network scanning, real-time anomaly detection using ML/AI models, and a modern React dashboard for monitoring industrial control systems.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.11+-green.svg)
-![React](https://img.shields.io/badge/react-18+-blue.svg)
-![Docker](https://img.shields.io/badge/docker-compose-blue.svg)
+
 
 ##  Architecture
 
