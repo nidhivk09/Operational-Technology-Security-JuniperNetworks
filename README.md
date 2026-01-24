@@ -18,10 +18,10 @@ A comprehensive **Operational Technology (OT) Security** platform that combines 
 ┌────────────────────────────────▼────────────────────────────────┐
 │                    FastAPI Backend (Port 8000)                  │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐  │
-│  │   Scanner   │  │   Fusion    │  │      Firebase/         │  │
-│  │  (IT/OT)    │  │   Layer     │  │      Firestore         │  │
+│  │   Scanner   │  │   Fusion    │  │      Firebase/          │  │
+│  │  (IT/OT)    │  │   Layer     │  │      Firestore          │  │
 │  └─────────────┘  └──────┬──────┘  └─────────────────────────┘  │
-│                          │                                       │
+│                          │                                      │
 │           ┌──────────────┼──────────────┐                       │
 │           ▼              ▼              ▼                       │
 │    ┌───────────┐  ┌───────────┐  ┌───────────┐                  │
