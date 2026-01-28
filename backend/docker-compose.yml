@@ -29,15 +29,15 @@ services:
     restart: always
 
   plc3:
-    image: oitc/modbus-server
+    image: ucmercedandeslab/bacnet-server
     platform: linux/amd64
-    container_name: plc3
-    hostname: plc3
+    container_name: bacnet1
+    hostname: bacnet1
     networks:
       ot_lab_ot_net:
         ipv4_address: 172.20.0.23
     ports:
-      - "5023:502"
+      - "47808:47808/udp"
     restart: always
 
   mqtt:
@@ -120,9 +120,9 @@ services:
       - ./logbert_ics_ot.py:/app/logbert_ics_ot.py
       - ./ot_check.py:/app/ot_check.py
       # Model files for ML inference
-      - ./logbert_ics_model.pt:/app/logbert_ics_model.pt
-      - ./logbert_ics_model_tokenizer.pkl:/app/logbert_ics_model_tokenizer.pkl
-      - ./AE-BATADAL-l5-cf2.5.h5:/app/AE-BATADAL-l5-cf2.5.h5
+      - ./batadal_logbert.pt:/app/batadal_logbert.pt
+      - ./batadal_logbert_tokenizer.pkl:/app/batadal_logbert_tokenizer.pkl
+      - ./batadal_autoencoder.h5:/app/batadal_autoencoder.h5
       - ./serviceAccountKey.json:/app/serviceAccountKey.json
     depends_on:
       - mqtt

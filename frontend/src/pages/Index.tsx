@@ -1,4 +1,5 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
+import axios from "axios";
 // --- UI Imports ---
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,11 +23,45 @@ interface ScanResult {
     port_count: number;
 }
 
+interface AnomalyStats {
+  totalDevices: number;
+  anomaliesDetected: number;
+  lastCheckTime: string;
+}
+
 function Index() {
   const [isScanning, setIsScanning] = useState(false);
   const [devices, setDevices] = useState<ScanResult[]>([]);
   const [lastScanTime, setLastScanTime] = useState<string>("");
   const [scanStatus, setScanStatus] = useState<string>("Ready to start network scan.");
+  const [anomalyStats, setAnomalyStats] = useState<AnomalyStats>({
+    totalDevices: 0,
+    anomaliesDetected: 0,
+    lastCheckTime: ""
+  });
+
+  // Fetch anomaly stats periodically
+  useEffect(() => {
+    const fetchAnomalyStats = async () => {
+      try {
+        const response = await axios.post('/api/anomaly/analyze', {});
+        setAnomalyStats({
+          totalDevices: response.data.total_devices,
+          anomaliesDetected: response.data.anomalies_detected,
+          lastCheckTime: new Date().toISOString()
+        });
+      } catch (error) {
+        console.error("Failed to fetch anomaly stats:", error);
+      }
+    };
+
+    // Fetch on mount
+    fetchAnomalyStats();
+    
+    // Refresh every 30 seconds
+    const interval = setInterval(fetchAnomalyStats, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleScanStart = useCallback(() => {
     setIsScanning(true);
@@ -153,10 +188,10 @@ function Index() {
 
           <TabsContent value="summary" className="space-y-4">
             <Summary
-              totalDevices={devices.length}
-              anomaliesDetected={anomaliesCount}
+              totalDevices={devices.length > 0 ? devices.length : anomalyStats.totalDevices}
+              anomaliesDetected={anomalyStats.anomaliesDetected}
               protocolsUsed={uniqueProtocols}
-              lastScanTime={lastScanTime}
+              lastScanTime={lastScanTime || anomalyStats.lastCheckTime}
             />
           </TabsContent>
         </Tabs>

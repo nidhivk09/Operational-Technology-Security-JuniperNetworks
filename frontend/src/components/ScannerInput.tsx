@@ -28,7 +28,7 @@ interface ScannerInputProps {
 
 // ⚠️ We use a named export as per your original file structure
 export const ScannerInput = ({ isScanning, onScanStart, onScanComplete, onStatusUpdate }: ScannerInputProps) => {
-    const [subnet, setSubnet] = useState("192.168.1.0/24"); // Use subnet for scan
+    const [subnet, setSubnet] = useState("172.20.0.0/24"); // Docker OT network
     const [taskId, setTaskId] = useState<string | null>(null);
     const [pollIntervalId, setPollIntervalId] = useState<NodeJS.Timeout | null>(null);
     const { toast } = useToast();

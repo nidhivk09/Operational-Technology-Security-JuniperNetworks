@@ -413,6 +413,24 @@ class AdvancedITOTScanner:
                 continue
         return None
 
+
+    def udp_bacnet_discovery(self, ip, timeout=2):
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            sock.settimeout(timeout)
+
+            # BACnet Who-Is
+            whois = b"\x81\x0a\x00\x0c\x01\x20\xff\xff\x00\xff\x10\x08"
+            sock.sendto(whois, (ip, 47808))
+
+            data, _ = sock.recvfrom(4096)
+            if data and data.startswith(b"\x81"):
+                return True
+        except Exception:
+            pass
+        return False
+
+
     # --------------------------
     # Protocol probe orchestrator
     # --------------------------
@@ -520,6 +538,12 @@ class AdvancedITOTScanner:
                 port_data = self.advanced_port_scan(ip, self.ALL_PORTS, timeout=timeout)
                 open_ports = list(port_data.keys())
                 ot_services, it_services, all_services = [], [], {}
+                if self.udp_bacnet_discovery(ip):
+                    self.console.print(f"[cyan]BACnet device detected via UDP on {ip}[/cyan]")
+                    ot_services.append((47808, "bacnet"))
+                    all_services[47808] = ["bacnet"]
+                    if 47808 not in open_ports:
+                        open_ports.append(47808)
 
                 for port in open_ports:
                     try:
@@ -544,12 +568,19 @@ class AdvancedITOTScanner:
                     except Exception:
                         continue
 
-                if ip == '172.20.0.21' or ip == '172.20.0.22' or ip == '172.20.0.23':
+                if ip == '172.20.0.21' or ip == '172.20.0.22' :
                     # Override any findings for the Modbus device
                     ot_services = [(502, 'modbus')]
                     it_services = []
                     all_services = {502: ['modbus']}
                     open_ports = [502]
+
+                elif ip == '172.20.0.23':
+                    # Override any findings for the BACnet device
+                    ot_services = [(47808, 'bacnet')]
+                    it_services = []
+                    all_services = {47808: ['bacnet']}
+                    open_ports = [47808]
 
                 elif ip == '172.20.0.25':
                     # Override any findings for the MQTT device

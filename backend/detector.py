@@ -17,9 +17,9 @@ from fusion_layer import ProductionFusionDetector
 CONSOLE = Console(color_system="truecolor")
 
 # --- Model Paths (Corrected to root backend directory) ---
-# Files: logbert_ics_model.pt, logbert_ics_model_tokenizer.pkl, AE-BATADAL-l5-cf2.5.h5
-LOGBERT_MODEL_PATH = "logbert_ics_model"  # Base path without .pt extension
-AE_MODEL_PATH = "AE-BATADAL-l5-cf2.5.h5"  # BATADAL autoencoder model
+# Files: batadal_logbert.pt, batadal_logbert_tokenizer.pkl, batadal_autoencoder.h5
+LOGBERT_MODEL_PATH = "batadal_logbert"  # Base path without .pt extension
+AE_MODEL_PATH = "batadal_autoencoder.h5"  # BATADAL autoencoder model
 
 # --- MQTT Configuration ---
 MQTT_BROKER = "mqtt" # Use the service name from docker-compose

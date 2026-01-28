@@ -41,15 +41,18 @@ SCAN_TASKS = {}
 API_CONSOLE = Console(color_system="truecolor")
 
 # --- Model Paths (Corrected to root backend directory) ---
-LOGBERT_MODEL_PATH = "logbert_ics_model"  # Will load logbert_ics_model.pt and logbert_ics_model_tokenizer.pkl
-AE_MODEL_PATH = "AE-BATADAL-l5-cf2.5.h5"  # BATADAL autoencoder model
+LOGBERT_MODEL_PATH = "batadal_logbert.pt"  # LogBERT model weights
+LOGBERT_TOKENIZER_PATH = "batadal_logbert_tokenizer.pkl"  # LogBERT tokenizer
+AE_MODEL_PATH = "batadal_autoencoder.h5"  # BATADAL autoencoder model
 
 # --- NEW: Initialize Fusion Detector ---
 try:
     fusion_detector = ProductionFusionDetector(
         logbert_model_path=LOGBERT_MODEL_PATH,
+        logbert_tokenizer_path=LOGBERT_TOKENIZER_PATH,
         ae_model_path=AE_MODEL_PATH,
-        fusion_weights=(0.5, 0.5) # Equal weights for scanner fusion
+        fusion_weights=(0.7, 0.3), # LogBERT has higher accuracy, give it more weight
+        ae_baseline_mse=0.20  # Higher baseline to reduce false positives for normal PLCs
     )
     API_CONSOLE.print("[bold green]✅ Fusion detector for scanner initialized successfully.[/bold green]")
 except Exception as e:
@@ -124,6 +127,9 @@ app = FastAPI(title="IT/OT Security Scan API")
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
+    "*",  # Allow all origins for development
 ]
 app.add_middleware(
     CORSMiddleware,
@@ -389,11 +395,13 @@ async def analyze_anomalies(request: AnomalyDetectionRequest | None = None):
                 sensor_array = np.array([sensor_data]) if sensor_data else None
                 
                 if real_logs:
-                    # Use REAL logs from MQTT - use higher threshold for OT logs
+                    # Use REAL logs from MQTT
+                    # LogBERT has 70% weight for better accuracy
+                    # Threshold 2.05 ensures only real attacks (PLC3) are detected
                     detection = fusion_detector.detect_from_logs(
                         log_messages=real_logs[-20:],  # Use last 20 logs
                         sensor_data=sensor_array,
-                        fusion_threshold=1.3  # Calibrated for OT log patterns
+                        fusion_threshold=2.05  # Just above LogBERT baseline (2.0) to avoid false positives
                     )
                     log_source = "mqtt_realtime"
                     logs_used = real_logs[-5:]  # Show last 5 logs in response

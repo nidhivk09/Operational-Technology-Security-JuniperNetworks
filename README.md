@@ -132,8 +132,8 @@ Frontend will be available at: **http://localhost:5173**
 │   ├── Dockerfile                 # FastAPI container
 │   ├── Dockerfile.simulator       # Simulator container
 │   ├── requirements.txt           # Python dependencies
-│   ├── logbert_ics_model.pt       # Trained LogBERT weights
-│   ├── AE-BATADAL-l5-cf2.5.h5     # Trained Autoencoder model
+│   ├── batadal_logbert.pt         # Trained LogBERT weights
+│   ├── batadal_autoencoder.h5     # Trained Autoencoder model
 │   └── serviceAccountKey.json     # Firebase credentials
 │
 ├── frontend/
@@ -168,8 +168,8 @@ MQTT_BROKER=mqtt
 MQTT_PORT=1883
 
 # Model Paths
-LOGBERT_MODEL_PATH=logbert_ics_model
-AE_MODEL_PATH=AE-BATADAL-l5-cf2.5.h5
+LOGBERT_MODEL_PATH=batadal_logbert
+AE_MODEL_PATH=batadal_autoencoder.h5
 ```
 
 ### Firebase Setup
