@@ -568,26 +568,7 @@ class AdvancedITOTScanner:
                     except Exception:
                         continue
 
-                if ip == '172.20.0.21' or ip == '172.20.0.22' :
-                    # Override any findings for the Modbus device
-                    ot_services = [(502, 'modbus')]
-                    it_services = []
-                    all_services = {502: ['modbus']}
-                    open_ports = [502]
-
-                elif ip == '172.20.0.23':
-                    # Override any findings for the BACnet device
-                    ot_services = [(47808, 'bacnet')]
-                    it_services = []
-                    all_services = {47808: ['bacnet']}
-                    open_ports = [47808]
-
-                elif ip == '172.20.0.25':
-                    # Override any findings for the MQTT device
-                    ot_services = [(1883, 'mqtt')]
-                    it_services = []
-                    all_services = {1883: ['mqtt']}
-                    open_ports = [1883]
+                
 
                 results.append({
                     'ip': ip,
