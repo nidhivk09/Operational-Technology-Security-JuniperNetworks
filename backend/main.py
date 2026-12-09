@@ -368,16 +368,15 @@ async def analyze_anomalies(request: AnomalyDetectionRequest | None = None):
     Uses actual log messages collected from the simulator via MQTT subscriber.
     """
     # Default OT devices from Docker network
-    default_devices = [
+    """default_devices = [
         {'id': 'plc1', 'name': 'PLC-01', 'ip': '172.20.0.21', 'vendor': 'Siemens S7-1200'},
         {'id': 'plc2', 'name': 'PLC-02', 'ip': '172.20.0.22', 'vendor': 'Allen-Bradley'},
         {'id': 'plc3', 'name': 'PLC-03', 'ip': '172.20.0.23', 'vendor': 'Schneider Modicon'},
         {'id': 'hmi', 'name': 'HMI Panel', 'ip': '172.20.0.24', 'vendor': 'Wonderware HMI'},
         {'id': 'mqtt', 'name': 'MQTT Broker', 'ip': '172.20.0.25', 'vendor': 'Eclipse Mosquitto'},
-    ]
+    ]"""
     
-    devices_to_analyze = request.devices if request and request.devices else default_devices
-    results = []
+    devices_to_analyze = request.devices if request and request.devices 
     
     for device in devices_to_analyze:
         device_id = device.get('id', device.get('ip', 'unknown'))
